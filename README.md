@@ -25,6 +25,10 @@
 - [TypeScript Configuration](#typescript-configuration)
 - [Project Structure](#project-structure)
 - [Useful Commands](#useful-commands)
+- [Uninstalling Node.js and Angular](#uninstalling-nodejs-and-angular)
+  - [Step 1: Remove Angular CLI](#step-1-remove-angular-cli)
+  - [Step 2: Uninstall Node.js](#step-2-uninstall-nodejs)
+  - [Step 3: Verify Removal](#step-3-verify-removal)
 - [Resources](#resources)
 
 ---
@@ -341,6 +345,68 @@ my-angular22-app/
 | `ng generate guard <name>` | Scaffold a route guard |
 | `ng lint` | Lint the project |
 | `ng update` | Update Angular and dependencies |
+
+---
+
+## Uninstalling Node.js and Angular
+
+To completely remove Node.js and Angular from your system, uninstall the Angular CLI **before** removing Node.js — npm must still be available to execute the removal commands.
+
+### Step 1: Remove Angular CLI
+
+```bash
+npm uninstall -g @angular/cli   # removes the current global package
+npm uninstall -g angular-cli    # removes legacy versions if present
+npm cache clean --force         # clears cached files
+```
+
+### Step 2: Uninstall Node.js
+
+Choose the instructions that match your operating system.
+
+#### Windows
+
+1. Open **Settings → Apps → Installed Apps**.
+2. Search for **Node.js** and click **Uninstall**.
+3. Delete the following residual folders to prevent version conflicts:
+   - `C:\Program Files\nodejs`
+   - `C:\Users\<Your-Username>\AppData\Roaming\npm`
+   - `C:\Users\<Your-Username>\AppData\Roaming\npm-cache`
+
+#### macOS
+
+**If you used Homebrew:**
+
+```bash
+brew uninstall node
+```
+
+**If you used the official installer**, remove the directories manually:
+
+```bash
+sudo rm -rf /usr/local/bin/node
+sudo rm -rf /usr/local/lib/node_modules
+sudo rm -rf /usr/local/include/node
+```
+
+#### Linux (Ubuntu / Debian)
+
+```bash
+sudo apt-get remove nodejs
+sudo apt-get remove npm
+sudo apt-get autoremove
+```
+
+### Step 3: Verify Removal
+
+Restart your terminal and confirm both tools are gone:
+
+```bash
+node -v   # expected: "command not found"
+ng version  # expected: "command not found"
+```
+
+> **Tip:** If you plan to reinstall Node.js, consider using a version manager like [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux) or [nvm-windows](https://github.com/coreybutler/nvm-windows) (Windows) to avoid permission issues and make future version switches easier. See [Installing Node.js](#installing-nodejs) above.
 
 ---
 
